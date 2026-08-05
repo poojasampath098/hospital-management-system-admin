@@ -20,20 +20,23 @@ const App = () => {
   return aToken ? (
     <div className="bg-[#F8F9FD]">
       <ToastContainer />
+
       <Navbar />
 
       <div className="flex items-start">
         <Sidebar />
 
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/admin-dashboard" element={<Dashboard />} />
-          <Route path="/all-appointment" element={<AllAppointment />} />
-          <Route path="/add-doctor" element={<AddDoctor />} />
-          <Route path="/doctor-list" element={<DoctorsList />} />
-        </Routes>
+        
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/admin-dashboard" element={<Dashboard />} />
+            <Route path="/all-appointment" element={<AllAppointment />} />
+            <Route path="/add-doctor" element={<AddDoctor />} />
+            <Route path="/doctor-list" element={<DoctorsList />} />
+          </Routes>
+        </div>
       </div>
-    </div>
+    
   ) : (
     <>
       <Login />
