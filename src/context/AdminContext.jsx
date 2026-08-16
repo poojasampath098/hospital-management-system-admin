@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 export const AdminContext = createContext();
 
 const AdminContextProvider = (props) => {
-    const [aToken, setAToken] = useState(localStorage.getItem("aToken"));
+    const [aToken, setAToken] = useState(localStorage.getItem("aToken") ? localStorage.getItem('aToken') : '');
     const [doctors, setDoctors] = useState([]);
     const [appointments, setAppointments] = useState([])
     const [dashData, setDashData] = useState(false)
@@ -18,9 +18,8 @@ const AdminContextProvider = (props) => {
                 backendUrl + "/api/admin/all-doctors",
 
                 {
-                    headers: {
-                        atoken: aToken
-                    }
+                    headers: { aToken }
+
                 }
             );
 
@@ -67,12 +66,12 @@ const AdminContextProvider = (props) => {
                 backendUrl + '/api/admin/appointments',
                 {
                     headers: {
-                        atoken: aToken
+                        aToken
                     }
                 }
             )
 
-            if(data.success) {
+            if (data.success) {
                 setAppointments(data.appointments)
                 console.log(data.appointments);
 
@@ -80,51 +79,51 @@ const AdminContextProvider = (props) => {
                 toast.error(data.message)
             }
         } catch (error) {
-             toast.error(error.message)
+            toast.error(error.message)
 
         }
     }
 
-   const cancelAppointment = async (appointmentId) => {
-    try {
-        const { data } = await axios.post(
-            backendUrl + '/api/admin/cancel-appointment',
-            { appointmentId },
-            {
-                headers: {
-                    atoken: aToken
+    const cancelAppointment = async (appointmentId) => {
+        try {
+            const { data } = await axios.post(
+                backendUrl + '/api/admin/cancel-appointment',
+                { appointmentId },
+                {
+                    headers: {
+                        atoken: aToken
+                    }
                 }
+            )
+
+            if (data.success) {
+                toast.success(data.message)
+                getAllAppointments()
+            } else {
+                toast.error(data.message)
             }
-        )
 
-        if (data.success) {
-            toast.success(data.message)
-            getAllAppointments()
-        } else {
-            toast.error(data.message)
+        } catch (error) {
+            toast.error(error.response?.data?.message || error.message)
         }
-
-    } catch (error) {
-        toast.error(error.response?.data?.message || error.message)
     }
-}
 
-const getDashData = async () => {
-    try {
-        const {data} = await axios.get(backendUrl + '/api/admin/dashboard',{headers:{aToken}})
-        if (data.success) {
-            setDashData(data.dashData)
-            console.log(data.dashData);
+    const getDashData = async () => {
+        try {
+            const { data } = await axios.get(backendUrl + '/api/admin/dashboard', { headers: { aToken } })
+            if (data.success) {
+                setDashData(data.dashData)
+                console.log(data.dashData);
 
-        } else {
-            toast.error(data.message)
+            } else {
+                toast.error(data.message)
+            }
+
+        } catch (error) {
+            toast.error(error.message)
+
         }
-
-    } catch (error) {
-        toast.error(error.message)
-
     }
-}
 
 
     const value = {
@@ -138,7 +137,7 @@ const getDashData = async () => {
         setAppointments,
         getAllAppointments,
         cancelAppointment,
-        dashData,getDashData
+        dashData, getDashData
     };
 
     return (
