@@ -26,7 +26,7 @@ const App = () => {
 
   return aToken || dToken ? (
     <div className="bg-[#F8F9FD]">
-      
+
       <ToastContainer />
 
       <Navbar />
@@ -38,13 +38,11 @@ const App = () => {
           {/* Admin Route */}
           <Route path="/" element={<Dashboard />} />
           <Route path="/admin-dashboard" element={<Dashboard />} />
-          <Route path="/all-appointments" element={<AllAppointment />} />
+          <Route path="/all-appointment" element={<AllAppointment />} />
           <Route path="/add-doctor" element={<AddDoctor />} />
           <Route path="/doctor-list" element={<DoctorsList />} />
 
-            {/* Doctor Route */}
-
-
+          {/* Doctor Route */}
           <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
           <Route path="/doctor-appointments" element={<DoctorAppointments />} />
           <Route path="/doctor-profile" element={<DoctorProfile />} />
